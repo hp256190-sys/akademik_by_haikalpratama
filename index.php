@@ -1,103 +1,101 @@
-<?php include 'koneksi.php'; ?>
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Sistem Akademik</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-
-<div class="container mt-4">
-
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary rounded mb-4">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="index.php?page=home">Sistem Akademik</a>
-
-    <div>
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link" href="index.php?page=home">Home</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="index.php?page=mahasiswa">Data Mahasiswa</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="create.php">Tambah Data</a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
-
 <?php
-$page = isset($_GET['page']) ? $_GET['page'] : 'home';
-
-if ($page == 'home') {
-    include 'home.php';
-}
-
-elseif ($page == 'mahasiswa') {
-    // MASUKKAN isi CRUD mahasiswa (yang tadi ada di index.php)
-    ?>
-    
-    <div class="card shadow">
-        <div class="card-header bg-primary text-white">
-            <h4>Data Mahasiswa</h4>
-        </div>
-        
-        <div class="card-body">
-
-            <a href="create.php" class="btn btn-success mb-3">Tambah Data</a>
-
-            <table class="table table-bordered table-striped">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>NIM</th>
-                        <th>Nama</th>
-                        <th>Tanggal Lahir</th>
-                        <th>Alamat</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <?php
-                    $no = 1;
-                    $data = mysqli_query($koneksi, "SELECT * FROM mahasiswa ORDER BY nim ASC");
-                    while ($row = mysqli_fetch_assoc($data)) {
-                    ?>
-                    <tr>
-                        <td><?php echo $no++; ?></td>
-                        <td><?php echo $row['nim']; ?></td>
-                        <td><?php echo $row['nama_mhs']; ?></td>
-                        <td><?php echo $row['tgl_lahir']; ?></td>
-                        <td><?php echo $row['alamat']; ?></td>
-                        <td>
-                            <a href="edit.php?nim=<?php echo $row['nim']; ?>" class="btn btn-warning btn-sm">Edit</a>
-                            <a href="delete.php?nim=<?php echo $row['nim']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Yakin ingin menghapus data?')">Hapus</a>
-                        </td>
-                    </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
-
-        </div>
-    </div>
-
-    <?php
-}
-
-else {
-    echo "<h4>Halaman tidak ditemukan.</h4>";
+session_start();
+if (!isset($_SESSION['login'])) {
+    header("Location: login.php");
 }
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>List Data Akademik</title>
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+        .navbar {
+            background: linear-gradient(90deg, #1e3c72, #2a5298);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .nav-link {
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            opacity: 0.85;
+        }
+        .card {
+            border-radius: 14px;
+        }
+        .btn {
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+    <div class="container">
+
+        <a class="navbar-brand" href="#">
+            Sistem Akademik
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto gap-2">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.php?page=home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.php?page=datamahasiswa">Data Mahasiswa</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.php?page=dataprodi">Data Prodi</a>
+                </li>
+            </ul>
+
+            <a href="logout.php"
+               class="btn btn-outline-light btn-sm"
+               onclick="return confirm('Apakah anda ingin keluar?')">
+                Logout
+            </a>
+        </div>
+
+    </div>
+</nav>
+
+<div class="container my-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <?php
+            $page = $_GET['page'] ?? 'home';
+
+            if ($page == 'home') include 'home.php';
+            if ($page == 'datamahasiswa') include 'akademik/mahasiswa/list.php';
+            if ($page == 'create') include 'akademik/mahasiswa/create.php';
+            if ($page == 'edit') include 'akademik/mahasiswa/edit.php';
+            if ($page == 'dataprodi') include 'akademik/prodi/listp.php';
+            if ($page == 'createp') include 'akademik/prodi/createp.php';
+            if ($page == 'editp') include 'akademik/prodi/editp.php';
+            ?>
+
+        </div>
+    </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
