@@ -1,13 +1,13 @@
 <?php
 require 'koneksi.php';
 
-$nim = $_GET['nim'];  // <-- ambil id dari URL
+$nim = $_GET['nim'];  
 
-// ambil data berdasarkan id
+
 $tampil = mysqli_query($koneksi, "SELECT * FROM mahasiswa WHERE nim='$nim'");
 $data = mysqli_fetch_assoc($tampil);
 
-// ambil data prodi
+
 $prodi = $koneksi->query("SELECT * FROM prodi");
 ?>
 
@@ -25,7 +25,6 @@ $prodi = $koneksi->query("SELECT * FROM prodi");
 
     <form method="POST" action="proses.php">
 
-        <!-- simpan NIM lama -->
         <input type="hidden" name="nim_lama" value="<?= $data['nim']; ?>">
 
         <div class="mb-3">

@@ -16,7 +16,7 @@
                         require 'koneksi.php';
                        $tampil = $koneksi->query("SELECT mahasiswa.nim, mahasiswa.nama_mhs, mahasiswa.tgl_lahir, mahasiswa.alamat, prodi.nama_prodi, prodi.jenjang FROM mahasiswa JOIN prodi ON mahasiswa.prodi_id = prodi.id");
 
-                        //lOOPING Data tamu
+                    
                         $i=1;
                         while($data = $tampil->fetch_assoc()) {
                     ?>
